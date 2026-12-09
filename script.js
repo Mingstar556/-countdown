@@ -303,3 +303,120 @@
     }
   }, { passive: true });
 })();
+
+
+  /* ==========================================================================
+     6. Three.js 3D Intro Ring & Interactive Particle Background
+     ========================================================================== */
+  (function initThreeJS() {
+    if (typeof THREE === 'undefined') return;
+    const canvas = document.getElementById('three-bg-canvas');
+    if (!canvas) return;
+
+    const scene = new THREE.Scene();
+    const camera = new THREE.PerspectiveCamera(60, window.innerWidth / window.innerHeight, 0.1, 1000);
+    camera.position.z = 30;
+
+    const renderer = new THREE.WebGLRenderer({ canvas, alpha: true, antialias: true });
+    renderer.setSize(window.innerWidth, window.innerHeight);
+    renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+
+    // Floating Royal Blue, Gold & Crimson Particles
+    const particleCount = 260;
+    const geometry = new THREE.BufferGeometry();
+    const positions = new Float32Array(particleCount * 3);
+    const colors = new Float32Array(particleCount * 3);
+
+    const palette = [
+      new THREE.Color('#3b82f6'), // Royal Blue
+      new THREE.Color('#f59e0b'), // Imperial Gold
+      new THREE.Color('#ef4444'), // Crimson
+      new THREE.Color('#93c5fd')  // Soft Sky
+    ];
+
+    for (let i = 0; i < particleCount; i++) {
+      positions[i * 3] = (Math.random() - 0.5) * 70;
+      positions[i * 3 + 1] = (Math.random() - 0.5) * 50;
+      positions[i * 3 + 2] = (Math.random() - 0.5) * 40;
+
+      const c = palette[i % palette.length];
+      colors[i * 3] = c.r;
+      colors[i * 3 + 1] = c.g;
+      colors[i * 3 + 2] = c.b;
+    }
+
+    geometry.setAttribute('position', new THREE.BufferAttribute(positions, 3));
+    geometry.setAttribute('color', new THREE.BufferAttribute(colors, 3));
+
+    const material = new THREE.PointsMaterial({
+      size: 0.35,
+      vertexColors: true,
+      transparent: true,
+      opacity: 0.78
+    });
+
+    const particles = new THREE.Points(geometry, material);
+    scene.add(particles);
+
+    // Intro 3D Spinning Ring that transitions into the clock
+    const ringGeo = new THREE.TorusGeometry(6.5, 0.12, 16, 64);
+    const ringMat = new THREE.MeshBasicMaterial({
+      color: 0xf59e0b,
+      wireframe: true,
+      transparent: true,
+      opacity: 0.85
+    });
+    const introRing = new THREE.Mesh(ringGeo, ringMat);
+    scene.add(introRing);
+
+    let mouseX = 0;
+    let mouseY = 0;
+    window.addEventListener('mousemove', (e) => {
+      mouseX = (e.clientX / window.innerWidth - 0.5) * 2;
+      mouseY = (e.clientY / window.innerHeight - 0.5) * 2;
+    }, { passive: true });
+
+    window.addEventListener('resize', () => {
+      camera.aspect = window.innerWidth / window.innerHeight;
+      camera.updateProjectionMatrix();
+      renderer.setSize(window.innerWidth, window.innerHeight);
+    });
+
+    const startTime = performance.now();
+    function animate(now) {
+      requestAnimationFrame(animate);
+      const elapsed = (now - startTime) / 1000;
+
+      // Gentle particle drift + mouse parallax
+      particles.rotation.y += 0.0012;
+      particles.rotation.x += 0.0006;
+      camera.position.x += (mouseX * 3 - camera.position.x) * 0.04;
+      camera.position.y += (-mouseY * 2 - camera.position.y) * 0.04;
+      camera.lookAt(scene.position);
+
+      // Intro ring spins fast for 1.6s then expands and fades out
+      if (introRing.visible) {
+        introRing.rotation.x += 0.05;
+        introRing.rotation.y += 0.07;
+        if (elapsed > 1.1) {
+          const fadeProgress = (elapsed - 1.1) / 0.8;
+          introRing.scale.setScalar(1 + fadeProgress * 2.5);
+          ringMat.opacity = Math.max(0, 0.85 * (1 - fadeProgress));
+          if (fadeProgress >= 1) introRing.visible = false;
+        }
+      }
+
+      renderer.render(scene, camera);
+    }
+    requestAnimationFrame(animate);
+
+    // Fun Easter Egg: clicking the top-left logo replays a spin!
+    const logo = document.getElementById('schoolLogo');
+    if (logo) {
+      logo.addEventListener('click', () => {
+        logo.style.animation = 'none';
+        void logo.offsetWidth; // trigger reflow
+        logo.style.animation = 'logoSpinIntro 0.9s cubic-bezier(0.22, 1, 0.36, 1) forwards';
+      });
+    }
+  })();
