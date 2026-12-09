@@ -15,7 +15,12 @@
   <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
   <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🎓</text></svg>">
 </head>
-<body class="dark-theme">
+<body class="dark-theme intro-paused">
+  <!-- Pre-Intro White Splash Screen: Big-to-Small Spinning Logo -> BOOM -->
+  <div id="introSplash" class="intro-splash" aria-hidden="true">
+    <div class="splash-boom-ring"></div>
+    <img src="assets/logo.jpg" alt="" class="splash-logo" id="splashLogo">
+  </div>
   <!-- School Background Photo Layer (55% Transparency) -->
   <div class="bg-photo-layer" aria-hidden="true">
     <img src="assets/bg.jpg" alt="" class="bg-photo-img">
@@ -38,20 +43,9 @@
     <!-- Top Navigation Bar (Mobile-Optimized 44pt Touch Targets) -->
     <header class="top-nav intro-fold-top">
       <div class="flex items-center gap-3">
-        <!-- Top-Left School Logo with Spin Intro -->
+        <!-- Top-Left School Logo -->
         <div class="logo-wrapper" id="logoWrapper">
           <img src="assets/logo.jpg" alt="Duon Hoa School Logo" class="school-logo rounded-full object-cover shadow-lg ring-2 ring-amber-400/70" id="schoolLogo">
-        </div>
-        <!-- Non-Stoppable Background Music Indicator -->
-        <div id="musicPill" class="music-pill playing" aria-label="BACKGROUND MUSIC IS PLAYING" title="BACKGROUND MUSIC (CONTINUOUS LOOP)">
-          <span class="music-icon-wrap">
-            <span class="music-bars" id="musicBars" aria-hidden="true">
-              <span class="bar bar-1"></span>
-              <span class="bar bar-2"></span>
-              <span class="bar bar-3"></span>
-            </span>
-          </span>
-          <span class="music-text" id="musicText">🎵 BGM PLAYING</span>
         </div>
       </div>
       

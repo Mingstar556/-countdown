@@ -1042,3 +1042,90 @@ body.light-theme .bg-photo-overlay {
   0% { background-position: 0 0; }
   100% { background-position: 28px 0; }
 }
+
+
+/* ==========================================================================
+   Pre-Intro White Splash Screen: Big-to-Small Spinning Logo -> BOOM
+   ========================================================================== */
+body.intro-paused .intro-fold-top,
+body.intro-paused .intro-fold-left,
+body.intro-paused .intro-fold-right,
+body.intro-paused .intro-fade-in,
+body.intro-paused .intro-fade-bar,
+body.intro-paused .flow-word,
+body.intro-paused .school-logo {
+  animation-play-state: paused !important;
+}
+
+.intro-splash {
+  position: fixed;
+  inset: 0;
+  z-index: 9999;
+  background-color: #ffffff;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  pointer-events: none;
+  animation: splashFadeOut 0.45s ease 1.75s forwards;
+}
+
+.splash-logo {
+  width: 200px;
+  height: 200px;
+  border-radius: 50%;
+  object-fit: cover;
+  box-shadow: 0 20px 60px rgba(30, 58, 138, 0.3);
+  animation: splashLogoSpinBoom 1.85s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+.splash-boom-ring {
+  position: absolute;
+  width: 140px;
+  height: 140px;
+  border-radius: 50%;
+  border: 6px solid #f59e0b;
+  box-shadow: 0 0 40px #ef4444, 0 0 80px #3b82f6;
+  opacity: 0;
+  animation: splashBoomRing 0.65s cubic-bezier(0.16, 1, 0.3, 1) 1.35s forwards;
+}
+
+@keyframes splashLogoSpinBoom {
+  0% {
+    opacity: 0;
+    transform: scale(2.8) rotate(0deg);
+  }
+  15% {
+    opacity: 1;
+    transform: scale(2.5) rotate(180deg);
+  }
+  72% {
+    opacity: 1;
+    transform: scale(0.32) rotate(1080deg);
+  }
+  84% {
+    opacity: 1;
+    transform: scale(3.4) rotate(1200deg);
+    filter: brightness(1.6) drop-shadow(0 0 45px rgba(245, 158, 11, 0.95));
+  }
+  100% {
+    opacity: 0;
+    transform: scale(5.2) rotate(1260deg);
+    filter: brightness(2.2);
+  }
+}
+
+@keyframes splashBoomRing {
+  0% {
+    opacity: 0.95;
+    transform: scale(0.3);
+  }
+  100% {
+    opacity: 0;
+    transform: scale(12);
+  }
+}
+
+@keyframes splashFadeOut {
+  0% { opacity: 1; }
+  100% { opacity: 0; visibility: hidden; }
+}

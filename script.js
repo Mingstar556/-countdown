@@ -420,3 +420,33 @@
       });
     }
   })();
+
+
+  /* ==========================================================================
+     7. Pre-Intro White Splash -> Clock Transition & Unstoppable Autoplay
+     ========================================================================== */
+  (function initSplashAndAutoplay() {
+    // Release paused intro animations right after the logo boom (~1.85s)
+    setTimeout(() => {
+      document.body.classList.remove('intro-paused');
+      const splash = document.getElementById('introSplash');
+      if (splash) {
+        setTimeout(() => splash.remove(), 500);
+      }
+    }, 1850);
+
+    // Unstoppable autoplay: no BGM button, cannot be turned off
+    if (bgmAudio) {
+      bgmAudio.loop = true;
+      bgmAudio.volume = 1.0;
+      const tryPlay = () => {
+        if (bgmAudio.paused) {
+          bgmAudio.play().catch(() => {});
+        }
+      };
+      tryPlay();
+      ['pointerdown', 'keydown', 'touchstart', 'scroll', 'focus'].forEach((evt) => {
+        window.addEventListener(evt, tryPlay, { passive: true });
+      });
+    }
+  })();
