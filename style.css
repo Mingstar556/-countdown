@@ -909,13 +909,13 @@ body.light-theme .bg-photo-overlay {
   animation: fadeInBar 1s cubic-bezier(0.16, 1, 0.3, 1) 1.35s forwards;
 }
 
-/* Words flowing one by one */
+/* Words flowing one by one (GPU-composited) */
 .flow-word {
   display: inline-block;
   opacity: 0;
-  transform: translateY(22px) scale(0.92);
-  filter: blur(6px);
-  animation: wordFlowIn 0.65s cubic-bezier(0.16, 1, 0.3, 1) calc(0.5s + var(--word-idx, 0) * 0.09s) forwards;
+  will-change: transform, opacity;
+  transform: translate3d(0, 18px, 0) scale(0.94);
+  animation: wordFlowIn 0.55s cubic-bezier(0.16, 1, 0.3, 1) calc(0.35s + var(--word-idx, 0) * 0.07s) forwards;
 }
 
 @keyframes foldInTop {
@@ -970,13 +970,11 @@ body.light-theme .bg-photo-overlay {
 @keyframes wordFlowIn {
   0% {
     opacity: 0;
-    transform: translateY(22px) scale(0.92);
-    filter: blur(6px);
+    transform: translate3d(0, 18px, 0) scale(0.94);
   }
   100% {
     opacity: 1;
-    transform: translateY(0) scale(1);
-    filter: blur(0);
+    transform: translate3d(0, 0, 0) scale(1);
   }
 }
 
@@ -1070,47 +1068,46 @@ body.intro-paused .school-logo {
 }
 
 .splash-logo {
-  width: 200px;
-  height: 200px;
+  width: 180px;
+  height: 180px;
   border-radius: 50%;
   object-fit: cover;
-  box-shadow: 0 20px 60px rgba(30, 58, 138, 0.3);
-  animation: splashLogoSpinBoom 1.85s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+  will-change: transform, opacity;
+  box-shadow: 0 16px 40px rgba(30, 58, 138, 0.25);
+  animation: splashLogoSpinBoom 1.75s cubic-bezier(0.22, 1, 0.36, 1) forwards;
 }
 
 .splash-boom-ring {
   position: absolute;
-  width: 140px;
-  height: 140px;
+  width: 120px;
+  height: 120px;
   border-radius: 50%;
-  border: 6px solid #f59e0b;
-  box-shadow: 0 0 40px #ef4444, 0 0 80px #3b82f6;
+  border: 5px solid #f59e0b;
+  will-change: transform, opacity;
   opacity: 0;
-  animation: splashBoomRing 0.65s cubic-bezier(0.16, 1, 0.3, 1) 1.35s forwards;
+  animation: splashBoomRing 0.6s cubic-bezier(0.16, 1, 0.3, 1) 1.25s forwards;
 }
 
 @keyframes splashLogoSpinBoom {
   0% {
     opacity: 0;
-    transform: scale(2.8) rotate(0deg);
+    transform: scale3d(2.4, 2.4, 1) rotate(0deg);
   }
   15% {
     opacity: 1;
-    transform: scale(2.5) rotate(180deg);
+    transform: scale3d(2.2, 2.2, 1) rotate(180deg);
   }
   72% {
     opacity: 1;
-    transform: scale(0.32) rotate(1080deg);
+    transform: scale3d(0.35, 0.35, 1) rotate(720deg);
   }
-  84% {
+  85% {
     opacity: 1;
-    transform: scale(3.4) rotate(1200deg);
-    filter: brightness(1.6) drop-shadow(0 0 45px rgba(245, 158, 11, 0.95));
+    transform: scale3d(3.0, 3.0, 1) rotate(840deg);
   }
   100% {
     opacity: 0;
-    transform: scale(5.2) rotate(1260deg);
-    filter: brightness(2.2);
+    transform: scale3d(4.4, 4.4, 1) rotate(900deg);
   }
 }
 
